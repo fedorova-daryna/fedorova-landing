@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fedorova Daryna — веб-розробниця | Лендинги та сайти-візитки під ключ</title>
+    <meta
+      name="description"
+      content="Створюю лендинги, односторінкові сайти, сайти-візитки та сайти до 5 сторінок під ключ. Адаптив під усі екрани, 3D та анімації, 2 кола правок у вартості." />
+    <meta name="theme-color" content="#07050D" />
+
+    <!-- Превʼю посилання в Telegram, Instagram, Viber -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Fedorova Daryna — веб-розробниця" />
+    <meta property="og:description" content="Лендинги, сайти-візитки та невеликі сайти під ключ." />
+    <meta property="og:image" content="img/og-image.jpg" />
+    <meta property="og:locale" content="uk_UA" />
+
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet" />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- ============ ШАПКА ============ -->
+    <header class="header">
+      <div class="wrap header__in">
+        <a href="#top" class="logo" aria-label="Fedorova Daryna — на початок">FEDOROVA <span>DARYNA</span></a>
+
+        <nav class="nav" aria-label="Головне меню">
+          <a href="#services">Послуги</a>
+          <a href="#works">Роботи</a>
+          <a href="#about">Про мене</a>
+          <a href="#faq">Питання</a>
+        </nav>
+
+        <a href="#contact" class="btn btn--main">Написати мені</a>
+
+        <button class="burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="menu">
+          ☰
+        </button>
+      </div>
+    </header>
+
+    <!-- Мобільне меню -->
+    <div class="menu" id="menu" aria-hidden="true">
+      <button class="menu__close" type="button" aria-label="Закрити меню">×</button>
+      <a href="#services" class="menu__link">Послуги</a>
+      <a href="#works" class="menu__link">Роботи</a>
+      <a href="#about" class="menu__link">Про мене</a>
+      <a href="#faq" class="menu__link">Питання</a>
+      <a href="#contact" class="btn btn--main">Написати мені →</a>
+    </div>
+
+    <main id="top">
+      <!-- ============ ПЕРШИЙ ЕКРАН ============ -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="glow glow--hero" aria-hidden="true"></div>
+
+        <div class="wrap hero__in">
+          <div class="hero__content">
+            <p class="eyebrow">Веб-розробниця · Україна</p>
+
+            <h1 id="hero-title">
+              <span class="grad">Сайти, що світяться</span> серед інших
+              <small>Лендинги, сайти-візитки та невеликі сайти під ключ</small>
+            </h1>
+
+            <p class="lead">
+              Роблю сайти, які зручно відкривати з телефону, приємно гортати і які ведуть клієнта до заявки.
+            </p>
+
+            <div class="hero__btns">
+              <a href="#contact" class="btn btn--main">Замовити сайт →</a>
+              <a href="#works" class="btn btn--ghost">Мої роботи</a>
+            </div>
+
+            <ul class="hero__tags" aria-label="Переваги">
+              <li class="pill">Індивідуальний дизайн</li>
+              <li class="pill">Адаптив під усі екрани</li>
+              <li class="pill">3D та анімації</li>
+              <li class="pill">2 кола правок</li>
+            </ul>
+          </div>
+
+          <div class="hero__orb" aria-hidden="true">
+            <div class="glow"></div>
+            <img src="img/sphere.gif" alt="" width="500" height="500" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 01 ПОСЛУГИ ============ -->
+      <section class="section" id="services" aria-labelledby="services-title">
+        <div class="wrap">
+          <p class="eyebrow rv">01 / Послуги</p>
+          <h2 class="rv" id="services-title">Оберіть формат <span class="grad">під вашу задачу</span></h2>
+
+          <div class="svc">
+            <article class="card rv">
+              <span class="num">01</span>
+              <h3>Лендинг</h3>
+              <p>
+                Сторінка-продавець під <b>одну</b> пропозицію: товар, послугу, курс чи акцію. Усе веде до однієї дії —
+                залишити заявку.
+              </p>
+              <p class="for"><span>Мета</span>заявка або продаж</p>
+              <p class="for"><span>Для</span>реклами, запуску продукту, акції</p>
+              <div class="price"><span>вартість</span><b>від ... грн</b></div>
+            </article>
+
+            <article class="card rv">
+              <span class="num">02</span>
+              <h3>Односторінковий сайт</h3>
+              <p>
+                Повна візитівка бізнесу на одній сторінці: усі послуги, про вас, роботи, відгуки, контакти. Меню
+                переносить до потрібного розділу.
+              </p>
+              <p class="for"><span>Мета</span>познайомити й дати всю інформацію</p>
+              <p class="for"><span>Для</span>майстра, студії, кавʼярні, події</p>
+              <div class="price"><span>вартість</span><b>від ... грн</b></div>
+            </article>
+
+            <article class="card rv">
+              <span class="num">03</span>
+              <h3>Сайт до 5 сторінок</h3>
+              <p>
+                Кілька повʼязаних сторінок однієї тематики: головна, сторінки 1–3 однотипних товарів, про вас, контакти.
+              </p>
+              <p class="for"><span>Мета</span>показати товари детально</p>
+              <p class="for"><span>Для</span>невеликого магазину чи бренду</p>
+              <div class="price"><span>вартість</span><b>від ... грн</b></div>
+            </article>
+
+            <article class="card rv">
+              <span class="num">04</span>
+              <h3>Сайт-візитка</h3>
+              <p>Коротко й стильно про бренд або експерта: хто ви, чим займаєтесь і як з вами звʼязатися.</p>
+              <p class="for"><span>Мета</span>особистий бренд і довіра</p>
+              <p class="for"><span>Для</span>експерта, фахівця, бренду</p>
+              <div class="price"><span>вартість</span><b>від ... грн</b></div>
+            </article>
+          </div>
+
+          <div class="note rv">
+            <span class="num">2×</span>
+            <p><b>2 кола правок входять у вартість.</b> Кожне наступне — від 500 грн.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 02 ПОРТФОЛІО ============ -->
+      <section class="section" id="works" aria-labelledby="works-title">
+        <div class="glow glow--works" aria-hidden="true"></div>
+
+        <div class="wrap">
+          <p class="eyebrow rv">02 / Портфоліо</p>
+          <h2 class="rv" id="works-title">Роботи, які <span class="grad">можна відкрити</span></h2>
+
+          <div class="works">
+            <a
+              class="work work--big rv"
+              href="https://fedorova-daryna.github.io/bmw-m4-3d-landing/"
+              target="_blank"
+              rel="noopener">
+              <div class="work__img"><img src="img/bmw.jpg" alt="3D-лендинг BMW M4 Competition" loading="lazy" /></div>
+              <div class="work__body">
+                <div>
+                  <h3>BMW M4 Competition</h3>
+                  <p>3D-лендинг · Three.js · GSAP · камера рухається за скролом</p>
+                </div>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+
+            <a class="work rv" href="https://fedorova-daryna.github.io/volt-ride/" target="_blank" rel="noopener">
+              <div class="work__img"><img src="img/volt.jpg" alt="Лендинг події Volt/Ride" loading="lazy" /></div>
+              <div class="work__body">
+                <div>
+                  <h3>Volt/Ride</h3>
+                  <p>Лендинг події з вибором дати</p>
+                </div>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+
+            <!-- TODO: вставити посилання на The Met після викладення на GitHub Pages -->
+            <a class="work rv" href="#" target="_blank" rel="noopener">
+              <div class="work__img"><img src="img/met.jpg" alt="Лендинг музею The Met" loading="lazy" /></div>
+              <div class="work__body">
+                <div>
+                  <h3>The Met</h3>
+                  <p>Адаптивний лендинг музею</p>
+                </div>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+
+            <!-- TODO: замінити на справжній демо-сайт-візитку -->
+            <a class="work work--soon work--big rv" href="#">
+              <div class="work__img"><span>Скоро · сайт-візитка</span></div>
+              <div class="work__body">
+                <div>
+                  <h3>Новий проєкт</h3>
+                  <p>Демо сайту-візитки</p>
+                </div>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 03 ПРО МЕНЕ ============ -->
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="wrap about">
+          <!-- TODO: замінити на <img src="img/daryna.jpg" alt="Дарина Федорова"> -->
+          <div class="about__photo rv">Ваше фото</div>
+
+          <div class="about__text">
+            <p class="eyebrow rv">03 / Про мене</p>
+            <h2 class="rv" id="about-title">Привіт, я <span class="grad">Дарина</span></h2>
+
+            <p class="rv">
+              Я frontend-розробниця. Працюю з <b>HTML, SCSS, JavaScript і TypeScript</b>, будую інтерфейси на
+              <b>React</b>. Верстаю адаптивно, за методологією BEM, з Git і чистою структурою коду.
+            </p>
+            <p class="rv">Окремо люблю <b>3D</b> — оживляю сайти через Three.js і GSAP.</p>
+            <p class="rv">
+              Наразі вивчаю <b>бекенд</b> і вдосконалюю свої навички, щоб робити сайти з формами, записом і власними
+              даними.
+            </p>
+            <p class="rv">
+              Для мене важливо, щоб сайт був не просто гарним, а зрозумілим вашому клієнту з першого екрана.
+            </p>
+
+            <ul class="stack rv" aria-label="Технології">
+              <li class="pill">HTML</li>
+              <li class="pill">SCSS</li>
+              <li class="pill">JavaScript</li>
+              <li class="pill">TypeScript</li>
+              <li class="pill">React</li>
+              <li class="pill">Three.js</li>
+              <li class="pill">GSAP</li>
+              <li class="pill now">Backend · в процесі</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 04 ЯК Я ПРАЦЮЮ ============ -->
+      <section class="section" aria-labelledby="steps-title">
+        <div class="wrap">
+          <p class="eyebrow rv">04 / Як я працюю</p>
+          <h2 class="rv" id="steps-title">Від ідеї <span class="grad">до запуску</span></h2>
+
+          <ol class="steps">
+            <li class="step rv">
+              <span class="num">01</span>
+              <h3>Знайомство</h3>
+              <p>Обговорюємо мету сайту, побажання, функції та бюджет.</p>
+            </li>
+            <li class="step rv">
+              <span class="num">02</span>
+              <h3>Вартість і терміни</h3>
+              <p>Фіксуємо перелік робіт, ціну та дату здачі.</p>
+            </li>
+            <li class="step rv">
+              <span class="num">03</span>
+              <h3>Дизайн і розробка</h3>
+              <p>Створюю структуру, дизайн і верстаю під усі екрани.</p>
+            </li>
+            <li class="step rv">
+              <span class="num">04</span>
+              <h3>Показ і 2 кола правок <small>(за потреби)</small></h3>
+              <p>Показую сайт і, якщо потрібно, вношу ваші правки — 2 кола входять у вартість.</p>
+            </li>
+            <li class="step rv">
+              <span class="num">05</span>
+              <h3>Запуск</h3>
+              <p>Допомагаю з доменом і хостингом, сайт виходить у світ.</p>
+            </li>
+            <li class="step rv">
+              <span class="num">06</span>
+              <h3>Підтримка</h3>
+              <p>Якщо потрібні зміни потім — домовляємось окремо.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ 05 ПИТАННЯ ============ -->
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="wrap faq">
+          <div>
+            <p class="eyebrow rv">05 / Питання</p>
+            <h2 class="rv" id="faq-title">Прості <span class="grad">відповіді</span></h2>
+          </div>
+
+          <div class="rv">
+            <details open>
+              <summary>Скільки коштує сайт?</summary>
+              <p>
+                Залежить від формату й обсягу. Орієнтовні ціни «від» вказані в послугах, точну суму назву після
+                обговорення.
+              </p>
+            </details>
+
+            <details>
+              <summary>Чим відрізняються лендинг, односторінковий сайт і сайт-візитка?</summary>
+              <p>Усі три можуть бути однією сторінкою, але мета в них різна.</p>
+              <ul class="faq__list">
+                <li>
+                  <b>Лендинг</b> — мета: продати одну пропозицію й отримати заявку. Класно для реклами, запуску товару,
+                  курсу чи акції.
+                </li>
+                <li>
+                  <b>Односторінковий сайт</b> — мета: розповісти про бізнес повністю (послуги, роботи, відгуки,
+                  контакти). Класно для студії, майстра, кавʼярні, події.
+                </li>
+                <li>
+                  <b>Сайт-візитка</b> — мета: коротко представити вас і викликати довіру. Класно для експерта, фахівця
+                  чи бренду, щоб дати посилання в Instagram чи на OLX.
+                </li>
+              </ul>
+            </details>
+
+            <details>
+              <summary>Скільки часу займає розробка?</summary>
+              <p>Лендинг — орієнтовно ... днів, сайт до 5 сторінок — ... Точні терміни фіксуємо на старті.</p>
+            </details>
+
+            <details>
+              <summary>Скільки правок входить у вартість?</summary>
+              <p>2 кола правок входять у вартість. Кожне наступне — від 500 грн.</p>
+            </details>
+
+            <details>
+              <summary>Чи буде сайт зручним на телефоні?</summary>
+              <p>Так. Верстаю під телефон, планшет і великий екран.</p>
+            </details>
+
+            <details>
+              <summary>Домен і хостинг оплачуються окремо?</summary>
+              <p>Так, вони оформлюються на вас. Я допоможу обрати й підключити.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ КОНТАКТ ============ -->
+      <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+        <div class="wrap">
+          <div class="cta rv">
+            <img class="cta__orb" src="img/sphere.gif" alt="" aria-hidden="true" loading="lazy" />
+            <p class="eyebrow eyebrow--center">Почнімо</p>
+            <h2 id="contact-title">Готові до сайту, який <span class="grad">запамʼятають?</span></h2>
+            <p class="lead">Пишіть в особисті — розкажете про задачу, а я запропоную формат і терміни.</p>
+            <div class="hero__btns">
+              <!-- TODO: вставити свої посилання -->
+              <a href="https://t.me/USERNAME" class="btn btn--main" target="_blank" rel="noopener">Telegram →</a>
+              <a href="https://instagram.com/USERNAME" class="btn btn--ghost" target="_blank" rel="noopener"
+                >Instagram</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ ФУТЕР ============ -->
+    <footer class="footer">
+      <div class="wrap">
+        <p class="footer__big" aria-hidden="true">FEDOROVA DARYNA</p>
+        <div class="footer__row">
+          <span>© 2027 Fedorova Daryna · Веб-розробка</span>
+          <nav aria-label="Меню у футері">
+            <a href="#services">Послуги</a>
+            <a href="#works">Роботи</a>
+            <a href="#contact">Контакти</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

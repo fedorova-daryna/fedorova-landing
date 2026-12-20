@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three.js — світна сфера (демо)</title>
+<style>
+  html,body{margin:0;height:100%;background:#07050D;color:#F0E8FF;font:14px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+  canvas{display:block}
+  .panel{position:fixed;left:20px;bottom:20px;width:260px;padding:18px 20px;border:1px solid rgba(194,164,244,.18);border-radius:18px;background:rgba(25,11,46,.55);backdrop-filter:blur(12px)}
+  .panel h1{font-size:15px;margin:0 0 4px;font-weight:600}
+  .panel p{margin:0 0 14px;color:#A79BBF;font-size:12px}
+  .panel label{display:flex;justify-content:space-between;font-size:12px;color:#C2A4F4;margin-top:10px}
+  .panel input{width:100%;accent-color:#8B4AE3}
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<div class="panel">
+  <h1>Світна сфера · Three.js</h1>
+  <p>Рухайте мишкою, щоб нахилити сферу.</p>
+  <label>Світіння <span id="vBloom"></span></label><input id="bloom" type="range" min="0" max="3" step="0.1" value="1">
+  <label>Кількість ліній <span id="vLines"></span></label><input id="lines" type="range" min="2" max="16" step="1" value="9">
+  <label>Швидкість <span id="vSpeed"></span></label><input id="speed" type="range" min="0" max="3" step="0.1" value="1">
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+// 1. Сцена, камера, рендерер
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 0, 6);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+scene.background = new THREE.Color('#07050D');
+document.body.append(renderer.domElement);
+
+// 2. Bloom — те саме неонове світіння
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 1.0, 0.12, 0.05);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+// 3. Кольори з палітри лендингу
+const lavender = new THREE.Color('#F0E8FF');
+const violet = new THREE.Color('#8B4AE3');
+const plum = new THREE.Color('#4A1D78');
+
+const sphere = new THREE.Group();
+scene.add(sphere);
+
+// М'яке фіолетове ядро всередині
+const core = new THREE.Mesh(
+  new THREE.SphereGeometry(1.35, 48, 48),
+  new THREE.MeshBasicMaterial({ color: plum, transparent: true, opacity: 0.05, blending: THREE.AdditiveBlending, depthWrite: false })
+);
+sphere.add(core);
+
+// 4. Одна світна лінія: коло на сфері з легким «тремтінням»
+function makeLoop(seed) {
+  // простий генератор випадкових чисел, щоб кожна лінія була різною
+  let st = seed * 2654435761 >>> 0;
+  const rand = () => { st = (st + 0x6D2B79F5) >>> 0; let t = st; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const vals = Array.from({ length: 10 }, rand);
+  const rnd = (n) => vals[n];
+  const R = 1.5;
+  const wobble = 0.02 + rnd(1) * 0.05;
+  const waves = 2 + Math.floor(rnd(2) * 3);
+  const points = [];
+  for (let i = 0; i < 160; i++) {
+    const t = (i / 160) * Math.PI * 2;
+    const r = R * (1 + wobble * Math.sin(waves * t + seed));
+    points.push(new THREE.Vector3(Math.cos(t) * r, Math.sin(t) * r, Math.sin(waves * t) * wobble * R));
+  }
+  const curve = new THREE.CatmullRomCurve3(points, true);
+  const tubular = 400, radial = 6;
+  const geo = new THREE.TubeGeometry(curve, tubular, 0.006 + rnd(3) * 0.01, radial, true);
+
+  // Яскравість змінюється вздовж лінії: одна частина світиться, інша гасне
+  const colors = [];
+  for (let i = 0; i <= tubular; i++) {
+    const u = i / tubular;
+    const k = Math.pow(0.5 + 0.5 * Math.sin(u * Math.PI * 2 + seed * 3), 2.2);
+    const c = violet.clone().lerp(lavender, k).multiplyScalar(0.08 + k * 0.7);
+    for (let j = 0; j <= radial; j++) colors.push(c.r, c.g, c.b);
+  }
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+
+  const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
+    vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+  }));
+  // Кожна лінія має свій нахил і швидкість
+  const axis = new THREE.Vector3(rnd(4) - 0.5, rnd(5) - 0.5, rnd(6) - 0.5).normalize();
+  mesh.quaternion.setFromAxisAngle(axis, rnd(0) * Math.PI * 2);
+  mesh.userData.spin = new THREE.Vector3(rnd(7) - 0.5, rnd(8) - 0.5, rnd(9) - 0.5).multiplyScalar(1.2);
+  return mesh;
+}
+
+let loops = [];
+function buildLoops(count) {
+  loops.forEach((m) => { sphere.remove(m); m.geometry.dispose(); m.material.dispose(); });
+  loops = Array.from({ length: count }, (_, i) => makeLoop(i + 1));
+  loops.forEach((m) => sphere.add(m));
+}
+buildLoops(9);
+
+// 5. Мишка нахиляє сферу
+const mouse = { x: 0, y: 0 };
+addEventListener('pointermove', (e) => {
+  mouse.x = (e.clientX / innerWidth) * 2 - 1;
+  mouse.y = (e.clientY / innerHeight) * 2 - 1;
+});
+
+// Панель налаштувань
+const $ = (id) => document.getElementById(id);
+let speed = 1;
+const sync = () => {
+  bloom.strength = +$('bloom').value; $('vBloom').textContent = $('bloom').value;
+  speed = +$('speed').value; $('vSpeed').textContent = $('speed').value;
+  $('vLines').textContent = $('lines').value;
+};
+$('bloom').oninput = sync; $('speed').oninput = sync;
+$('lines').oninput = () => { buildLoops(+$('lines').value); sync(); };
+sync();
+
+// 6. Анімація
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = clock.getDelta() * speed;
+  const t = clock.elapsedTime;
+  loops.forEach((m) => {
+    m.rotation.x += m.userData.spin.x * dt;
+    m.rotation.y += m.userData.spin.y * dt;
+    m.rotation.z += m.userData.spin.z * dt;
+  });
+  sphere.rotation.y += 0.15 * dt;
+  sphere.rotation.x += (mouse.y * 0.4 - sphere.rotation.x) * 0.05;
+  sphere.rotation.z += (-mouse.x * 0.3 - sphere.rotation.z) * 0.05;
+  sphere.scale.setScalar(1 + Math.sin(t * 1.4) * 0.02);
+  composer.render();
+});
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>
