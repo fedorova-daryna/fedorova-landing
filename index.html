@@ -29,7 +29,7 @@
 
   <body>
     <!-- ============ ШАПКА ============ -->
-    <header class="header">
+    <header class="header header-hidden">
       <div class="wrap header__in">
         <a href="#top" class="logo" aria-label="Fedorova Daryna — на початок">FEDOROVA <span>DARYNA</span></a>
 
@@ -101,6 +101,10 @@
         <div class="wrap">
           <p class="eyebrow rv">01 / Послуги</p>
           <h2 class="rv" id="services-title">Оберіть формат <span class="grad">під вашу задачу</span></h2>
+          <p class="svc__hint rv">
+            <span class="svc__hint-hover">Наведіть на картку, щоб побачити деталі й від чого залежить ціна.</span>
+            <span class="svc__hint-tap">Натисніть «Детальніше», щоб побачити деталі й від чого залежить ціна.</span>
+          </p>
 
           <div class="svc">
             <article class="card rv">
@@ -110,9 +114,21 @@
                 Сторінка-продавець під <b>одну</b> пропозицію: товар, послугу, курс чи акцію. Усе веде до однієї дії —
                 залишити заявку.
               </p>
-              <p class="for"><span>Мета</span>заявка або продаж</p>
-              <p class="for"><span>Для</span>реклами, запуску продукту, акції</p>
-              <div class="price"><span>вартість</span><b>від ... грн</b></div>
+              <div class="price"><span>вартість</span><b>від 1 000 грн</b></div>
+              <div class="card__more">
+                <div class="card__more-in">
+                  <p class="for"><span>Мета</span>заявка або продаж</p>
+                  <p class="for"><span>Для</span>реклами, запуску продукту, акції</p>
+                  <p class="card__subtitle">Від чого залежить ціна</p>
+                  <ul class="card__list">
+                    <li>кількість блоків на сторінці</li>
+                    <li>анімації та 3D-ефекти</li>
+                    <li>дизайн за шаблоном чи з нуля</li>
+                  </ul>
+                  <p class="card__agree">Точну вартість узгоджуємо до початку роботи.</p>
+                </div>
+              </div>
+              <button class="card__toggle" type="button" aria-expanded="false">Детальніше</button>
             </article>
 
             <article class="card rv">
@@ -122,9 +138,21 @@
                 Повна візитівка бізнесу на одній сторінці: усі послуги, про вас, роботи, відгуки, контакти. Меню
                 переносить до потрібного розділу.
               </p>
-              <p class="for"><span>Мета</span>познайомити й дати всю інформацію</p>
-              <p class="for"><span>Для</span>майстра, студії, кавʼярні, події</p>
-              <div class="price"><span>вартість</span><b>від ... грн</b></div>
+              <div class="price"><span>вартість</span><b>від 1 500 грн</b></div>
+              <div class="card__more">
+                <div class="card__more-in">
+                  <p class="for"><span>Мета</span>познайомити й дати всю інформацію</p>
+                  <p class="for"><span>Для</span>майстра, студії, кавʼярні, події</p>
+                  <p class="card__subtitle">Від чого залежить ціна</p>
+                  <ul class="card__list">
+                    <li>кількість розділів</li>
+                    <li>галерея, відгуки, карта</li>
+                    <li>дизайн за шаблоном чи з нуля</li>
+                  </ul>
+                  <p class="card__agree">Точну вартість узгоджуємо до початку роботи.</p>
+                </div>
+              </div>
+              <button class="card__toggle" type="button" aria-expanded="false">Детальніше</button>
             </article>
 
             <article class="card rv">
@@ -133,18 +161,42 @@
               <p>
                 Кілька повʼязаних сторінок однієї тематики: головна, сторінки 1–3 однотипних товарів, про вас, контакти.
               </p>
-              <p class="for"><span>Мета</span>показати товари детально</p>
-              <p class="for"><span>Для</span>невеликого магазину чи бренду</p>
-              <div class="price"><span>вартість</span><b>від ... грн</b></div>
+              <div class="price"><span>вартість</span><b>від 7 000 грн</b></div>
+              <div class="card__more">
+                <div class="card__more-in">
+                  <p class="for"><span>Мета</span>показати товари детально</p>
+                  <p class="for"><span>Для</span>невеликого магазину чи бренду</p>
+                  <p class="card__subtitle">Від чого залежить ціна</p>
+                  <ul class="card__list">
+                    <li>кількість сторінок і товарів</li>
+                    <li>однаковий чи різний вигляд сторінок</li>
+                    <li>дизайн за шаблоном чи з нуля</li>
+                  </ul>
+                  <p class="card__agree">Точну вартість узгоджуємо до початку роботи.</p>
+                </div>
+              </div>
+              <button class="card__toggle" type="button" aria-expanded="false">Детальніше</button>
             </article>
 
             <article class="card rv">
               <span class="num">04</span>
               <h3>Сайт-візитка</h3>
               <p>Коротко й стильно про бренд або експерта: хто ви, чим займаєтесь і як з вами звʼязатися.</p>
-              <p class="for"><span>Мета</span>особистий бренд і довіра</p>
-              <p class="for"><span>Для</span>експерта, фахівця, бренду</p>
-              <div class="price"><span>вартість</span><b>від ... грн</b></div>
+              <div class="price"><span>вартість</span><b>від 500 грн</b></div>
+              <div class="card__more">
+                <div class="card__more-in">
+                  <p class="for"><span>Мета</span>особистий бренд і довіра</p>
+                  <p class="for"><span>Для</span>експерта, фахівця, бренду</p>
+                  <p class="card__subtitle">Від чого залежить ціна</p>
+                  <ul class="card__list">
+                    <li>кількість блоків</li>
+                    <li>анімації та ефекти</li>
+                    <li>дизайн за шаблоном чи з нуля</li>
+                  </ul>
+                  <p class="card__agree">Точну вартість узгоджуємо до початку роботи.</p>
+                </div>
+              </div>
+              <button class="card__toggle" type="button" aria-expanded="false">Детальніше</button>
             </article>
           </div>
 
