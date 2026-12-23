@@ -255,6 +255,14 @@ a {
   place-items: center;
 }
 
+.header--hidden {
+  transform: translateY(-100%);
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
 /* ============ ПЕРШИЙ ЕКРАН ============ */
 
 .hero {
