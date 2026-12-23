@@ -187,6 +187,19 @@ a {
   font-size: 14px;
 }
 
+/* Бургер і хрестик меню — однакові круглі кнопки */
+.burger,
+.menu__close {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--color-line);
+  background: var(--color-glass);
+  color: var(--color-light);
+  font-size: 22px;
+  cursor: pointer;
+}
+
 .burger {
   display: none;
 }
@@ -237,19 +250,9 @@ a {
   top: 16px;
   right: var(--page-padding);
 
-  /* Круг = квадрат + border-radius: 50% */
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid var(--color-line);
-  background: var(--color-glass);
-
   /* Хрестик рівно по центру круга */
   display: grid;
   place-items: center;
-  color: var(--color-light);
-  font-size: 22px;
-  cursor: pointer;
 }
 
 /* ============ ПЕРШИЙ ЕКРАН ============ */
@@ -610,4 +613,66 @@ h2 {
 .note b {
   color: var(--color-light);
   font-weight: 500;
+}
+
+/* ============ АДАПТИВ ============ */
+
+@media (max-width: 1100px) {
+  .svc {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .nav,
+  .header .btn {
+    display: none;
+  }
+
+  .burger {
+    display: grid;
+    place-items: center;
+  }
+
+  .hero__in {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__orb {
+    order: -1;
+    max-width: 420px;
+    justify-self: center;
+    margin: 10px 0 -40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .svc {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    min-height: 0;
+  }
+
+  .card h3 {
+    margin-top: 30px;
+  }
+
+  .note {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .hero__btns .btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 901px) {
+  .menu {
+    display: none;
+  }
 }
